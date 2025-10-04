@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Roblox Fish Script</title>
+  <title>Tampilan Script Ikan</title>
   <style>
     body {
       font-family: Arial, monospace;
-      background: #f4f4f4;
+      background: #f9f9f9;
       padding: 20px;
     }
     pre {
@@ -19,11 +19,25 @@
   </style>
 </head>
 <body>
-  <h2>Roblox Lua Script - Fish Movement</h2>
+  <h2>Roblox Lua Script - Ikan Berenang</h2>
   <pre>
 local fish = script.Parent
 
 -- seberapa cepat ikan berenang
 local speed = 0.2  
 
--- loop terus m
+-- loop terus menerus
+while true do
+    -- bikin arah acak (acak rotasi Y)
+    local randomTurn = math.random(-30,30) / 100  
+    fish.CFrame = fish.CFrame * CFrame.Angles(0, randomTurn, 0)
+
+    -- maju ke depan
+    fish.CFrame = fish.CFrame + (fish.CFrame.LookVector * speed)
+
+    -- tunggu sebentar sebelum ubah arah lagi
+    wait(0.1)
+end
+  </pre>
+</body>
+</html>
